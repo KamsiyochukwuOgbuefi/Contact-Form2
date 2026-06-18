@@ -1,0 +1,254 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamsy Ogbuefi - Contact Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="output.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fraunces', 'Georgia', 'serif'],
+                        body: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: '#0E1116',
+                        parchment: '#F2EFE9',
+                        brass: '#C9A24B',
+                        brassDim: '#8C7233',
+                        rose: '#fb2c36',
+                        sage: '#15803D',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(-4px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.35s ease both',
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+    
+        .bg-scene {
+            background-image:
+                linear-gradient(180deg, rgba(15, 16, 10, 0.82) 0%, rgba(10, 12, 16, 0.95) 100%),
+                url('https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+       input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        input:-webkit-autofill:active,
+        textarea:-webkit-autofill,
+        textarea:-webkit-autofill:hover,
+        textarea:-webkit-autofill:focus {
+            -webkit-text-fill-color: #F2EFE9 !important;
+            caret-color: #F2EFE9 !important;
+            /* Delays the browser's own background paint indefinitely so ours wins */
+            transition: background-color 600000s 0s, color 600000s 0s;
+            -webkit-box-shadow: 0 0 0 1000px rgba(242, 239, 233, 0.05) inset !important;
+            box-shadow: 0 0 0 1000px rgba(242, 239, 233, 0.05) inset !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-ink">
+    <main class="bg-scene min-h-screen w-full font-body text-parchment flex items-center justify-center py-4">
+
+        <div class="w-full max-w-xl ">
+
+            <!-- Heading -->
+            <div class="mb-8 text-center animate-fade-in">
+                <h1 class="font-display uppercase text-lg sm:text-4xl md:text-[2.75rem] leading-tight text-parchment">
+                    Kamsy Ogbuefi
+                </h1>
+                <p class="font-display text-lg sm:text-xl text-parchment/70 mt-1">
+                    Contact Validation Form
+                </p>
+            </div>
+
+            <form
+                action=""
+                id="form"
+                novalidate
+                class="min-h-50 w-full bg-linear-to-br from-[#0E1116] via-[#482f09] to-[#C9A24B] backdrop-blur-[18px] border border-white/10 rounded-2xl shadow-2xl shadow-black/40 p-6 sm:p-9 flex flex-col gap-5"
+            >
+                <div class="flex flex-col gap-1.5">
+                    <label for="name" class="text-sm font-medium text-parchment/90">Full name</label>
+                    <div class="relative
+                                after:content-[''] after:absolute after:left-0 after:-bottom-px
+                                after:h-0.5 after:w-full after:rounded-full
+                                after:bg-linear-to-r after:from-brass after:to-[#E8CD8A]
+                                after:scale-x-0 after:origin-left
+                                after:transition-transform after:duration-450 after:ease-out
+                                focus-within:after:scale-x-100">
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            aria-describedby="name-error"
+                            class="w-full rounded-lg border border-white/15 px-4 py-2.5 text-parchment placeholder:text-parchment/35 outline-none
+                                   bg-linear-to-br from-white/6 to-white/2
+                                   hover:from-white/9 hover:to-white/3
+                                   focus:from-brass/10 focus:to-white/3 focus:ring-[3px] focus:ring-brass/[0.18]
+                                   transition-all duration-300"
+                        >
+                    </div>
+                    <p id="name-error" class="error hidden text-rose text-xs min-h-4" role="alert"></p>
+                </div>
+
+                <!-- Email -->
+                <div class="flex flex-col gap-1.5">
+                    <label for="email" class="text-sm font-medium text-parchment/90">Email address</label>
+                    <div class="relative
+                                after:content-[''] after:absolute after:left-0 after:-bottom-px
+                                after:h-0.5 after:w-full after:rounded-full
+                                after:bg-linear-to-r after:from-brass after:to-[#E8CD8A]
+                                after:scale-x-0 after:origin-left
+                                after:transition-transform after:duration-450 after:ease-out
+                                focus-within:after:scale-x-100">
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            aria-describedby="email-error"
+                            class="w-full rounded-lg border border-white/15 px-4 py-2.5 text-parchment placeholder:text-parchment/35 outline-none
+                                   bg-linear-to-br from-white/6 to-white/2
+                                   hover:from-white/9 hover:to-white/3
+                                   focus:from-brass/10 focus:to-white/3 focus:ring-[3px] focus:ring-brass/[0.18]
+                                   transition-all duration-300"
+                        >
+                    </div>
+                    <p id="email-error" class="error hidden text-rose text-xs min-h-4" role="alert"></p>
+                </div>
+
+                <!-- Phone -->
+                <div class="flex flex-col gap-1.5">
+                    <label for="phone" class="text-sm font-medium text-parchment/90">Phone number</label>
+                    <div class="relative
+                                after:content-[''] after:absolute after:left-0 after:-bottom-px
+                                after:h-0.5 after:w-full after:rounded-full
+                                after:bg-linear-to-r after:from-brass after:to-[#E8CD8A]
+                                after:scale-x-0 after:origin-left
+                                after:transition-transform after:duration-450 after:ease-out
+                                focus-within:after:scale-x-100">
+                        <input
+                            id="phone"
+                            name="phone"
+                            type="tel"
+                            inputmode="numeric"
+                            placeholder="Enter your phone number"
+                            autocomplete="tel"
+                            aria-describedby="phone-error"
+                            class="w-full rounded-lg border border-white/15 px-4 py-2.5 text-parchment placeholder:text-parchment/35 outline-none
+                                   bg-linear-to-br from-white/6 to-white/2
+                                   hover:from-white/9 hover:to-white/3
+                                   focus:from-brass/10 focus:to-white/3 focus:ring-[3px] focus:ring-brass/[0.18]
+                                   transition-all duration-300"
+                        >
+                    </div>
+                    <p id="phone-error" class="error hidden text-rose text-xs min-h-4" role="alert"></p>
+                </div>
+
+                <!-- Subject -->
+                <div class="flex flex-col gap-1.5">
+                    <label for="subject" class="text-sm font-medium text-parchment/90">Subject</label>
+                    <div class="relative
+                                after:content-[''] after:absolute after:left-0 after:-bottom-px
+                                after:h-0.5 after:w-full after:rounded-full
+                                after:bg-linear-to-r after:from-brass after:to-[#E8CD8A]
+                                after:scale-x-0 after:origin-left
+                                after:transition-transform after:duration-450 after:ease-out
+                                focus-within:after:scale-x-100">
+                        <input
+                            id="subject"
+                            name="subject"
+                            type="text"
+                            placeholder="What's this about?"
+                            aria-describedby="subject-error"
+                            class="w-full rounded-lg border border-white/15 px-4 py-2.5 text-parchment placeholder:text-parchment/35 outline-none
+                                   bg-linear-to-br from-white/6 to-white/2
+                                   hover:from-white/9 hover:to-white/3
+                                   focus:from-brass/10 focus:to-white/3 focus:ring-[3px] focus:ring-brass/[0.18]
+                                   transition-all duration-300"
+                        >
+                    </div>
+                    <p id="subject-error" class="error hidden text-rose text-xs min-h-4" role="alert"></p>
+                </div>
+
+                <!-- Message -->
+                <div class="flex flex-col gap-1.5">
+                    <label for="message" class="text-sm font-medium text-parchment/90">Message</label>
+                    <div class="relative
+                                after:content-[''] after:absolute after:left-0 after:-bottom-px
+                                after:h-0.5 after:w-full after:rounded-full
+                                after:bg-linear-to-r after:from-brass after:to-[#E8CD8A]
+                                after:scale-x-0 after:origin-left
+                                after:transition-transform after:duration-450 after:ease-out
+                                focus-within:after:scale-x-100">
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="2"
+                            placeholder="Write your message here..."
+                            aria-describedby="message-error"
+                            class="w-full rounded-lg border border-white/15 px-4 py-2.5 text-parchment placeholder:text-parchment/35 outline-none resize-none
+                                   bg-linear-to-br from-white/6 to-white/2
+                                   hover:from-white/9 hover:to-white/3
+                                   focus:from-brass/10 focus:to-white/3 focus:ring-[3px] focus:ring-brass/[0.18]
+                                   transition-all duration-300"
+                        ></textarea>
+                    </div>
+                    <p id="message-error" class="error hidden text-rose text-xs min-h-4" role="alert"></p>
+                </div>
+
+                <!-- Status + Submit -->
+                <div class="flex flex-col items-center gap-3 mt-2">
+                    <p class="success hidden text-sage text-sm" role="status" aria-live="polite"></p>
+
+                    <button
+                        id="button"
+                        type="submit"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2
+                               bg-linear-to-r from-ink via-[#E8CD8A] to-brass
+                               bg-size-[200%_auto] bg-position-[left_center] hover:bg-position-[right_center]
+                               text-ink font-medium tracking-wide py-2.5 px-8 rounded-lg uppercase text-sm
+                               transition-all duration-300
+                               hover:enabled:-translate-y-px hover:enabled:shadow-[0_8px_24px_-8px_rgba(201,162,75,0.55)]
+                               active:enabled:translate-y-0
+                               disabled:opacity-70 disabled:cursor-not-allowed bg-[#482f09] text-white hover:bg-[#C9A24B]  focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brass"
+                    >
+                        <span class="btn-label">Submit</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>
